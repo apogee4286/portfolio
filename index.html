@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Sultan</title>
+  <meta name="description" content="Computer vision: 3D Gaussian splatting from photos and 360 video, plus live site cameras.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <strong>Muhammad Sultan</strong>
+      <nav>
+        <a href="mailto:msultanmasood@gmail.com">msultanmasood@gmail.com</a>
+        <a href="tel:+923007854057">+92 300 785-4057</a>
+        <a href="https://www.linkedin.com/in/msultan4286">LinkedIn</a>
+        <a href="assets/Sultan_CV.pdf">CV</a>
+      </nav>
+    </header>
+
+    <main>
+      <p>
+        Fulbright Scholar with an M.S. in Robotics. I work in computer vision: real-time detection and tracking,
+        3D reconstruction, and deploying models on site GPUs.
+      </p>
+
+      <h1>Projects</h1>
+
+      <h2>Gaussian Splatting</h2>
+      <p>
+        Reconstructs a viewable 3D Gaussian splat from perspective photos, video, or 360° panoramas.
+        Video goes through sharp-frame extraction, then frame deduplication. Panoramas are split into a cubemap
+        so SfM can estimate camera poses. Masks hide unstable regions. After SfM, 3DGS training produces the splat.
+      </p>
+      <video autoplay muted loop playsinline controls src="assets/3dgs/pyramid-colmap.mp4"></video>
+      <p class="caption">1. SfM: camera poses and sparse point cloud</p>
+      <video autoplay muted loop playsinline controls src="assets/3dgs/pyramid-splat.mp4"></video>
+      <p class="caption">2. After 3DGS training</p>
+
+      <h2>Workflow</h2>
+      <p>
+        A required config file drives the run. Missing keys abort instead of falling back to hidden defaults.
+      </p>
+      <pre class="mermaid">
+flowchart TD
+  Input["Photos, video, or 360 panoramas"] --> Sharp["Sharp-frame extraction"]
+  Sharp --> Dedup["Frame deduplication"]
+  Dedup --> Kind{"360 panorama?"}
+  Kind -->|yes| Cube["Cubemap of perspective views"]
+  Kind -->|no| Mask
+  Cube --> Mask["Masks"]
+  Mask --> Sfm["SfM: camera poses and sparse cloud"]
+  Sfm --> Train["3DGS training"]
+  Train --> Export["Export splat"]
+      </pre>
+
+      <h2>360 capture, stage by stage</h2>
+      <figure>
+        <img src="assets/3dgs/panorama.jpg" alt="Equirectangular panorama">
+        <figcaption>Equirectangular panorama (or a frame from 360° video).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/3dgs/cubemap.jpg" alt="Cubemap">
+        <figcaption>Cubemap. Top and bottom faces can be left out of SfM because pole distortion is high.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/3dgs/mask.png" alt="Masks">
+        <figcaption>Black = ignore. SfM masks sky, water, people, and vehicles. Training masks are lighter — usually people only — so the rest of the scene is still densified.</figcaption>
+      </figure>
+
+      <h3>Inputs</h3>
+      <p>
+        Image folder, video, or 360 stills/video. SfM and 3DGS can run at different image scales: cheaper pose estimation, higher-res training, with camera intrinsics rescaled after mapping.
+      </p>
+      <h3>Sharp-frame extraction</h3>
+      <p>
+        Video is split into time windows. In each window the least blurry frame is kept (Laplacian variance or a similar sharpness score). At least three images are required for SfM.
+      </p>
+      <h3>Frame deduplication</h3>
+      <p>
+        Consecutive frames that are nearly identical are dropped so the pose graph is not padded with redundant views. First and last frames are always kept.
+      </p>
+      <h3>Cubemap (360 only)</h3>
+      <p>
+        Equirectangular input is rendered as a six-face perspective rig for SfM. Overlapping FOV is assigned to the nearest virtual camera so features are not counted twice. Top/bottom can skip SfM and still be used at training time.
+      </p>
+      <h3>Masks</h3>
+      <p>
+        Auto-masks remove regions that break correspondence (people, vehicles, sky, water, trees) during SfM.
+        For 3DGS training the mask list is narrower: typically people only, so foliage and sky still contribute to the splat.
+        Overexposed pixels are masked for SfM only.
+      </p>
+      <h3>SfM</h3>
+      <p>
+        GPU feature matching and incremental or hierarchical mapping produce camera poses and a sparse cloud.
+        If too few images register, a fallback matcher is tried and the reconstruction with more registered views is kept.
+      </p>
+      <h3>3DGS training and export</h3>
+      <p>
+        Training length scales with image count and resolution, with a cap. Default export is a splat file plus a quality report (registration ratio, point count, reprojection error).
+      </p>
+
+      <h2>Site vision</h2>
+      <p>
+        Live cameras on construction sites. Shared detector weights, thin per-camera configs, one process per stream:
+        capture → detect/track → feature logic → annotated live view and alerts.
+      </p>
+      <pre class="mermaid">
+flowchart TD
+  Def["Shared detector settings"] --> Cam["Per-camera config"]
+  Cam --> Orch["Capture, detect, feature, output"]
+  Orch --> Gpu["Shared GPU detections"]
+  Gpu --> Feat["Feature logic"]
+  Feat --> Crane["Crane usage"]
+  Feat --> Cong["Congestion events"]
+  Feat --> Weld["Welding alerts"]
+  Feat --> Live["Annotated live view"]
+      </pre>
+
+      <h2>Crane monitoring</h2>
+      <p>
+        Classifies a tower crane as operating or idle from detections of the jib, mast, tower, counterweight, and hook.
+        Jib angular velocity and hook speed feed a short vote; if the jib has not slewed for 30 minutes and the hook is missing or far, force idle.
+        Inherited a flaky production pipeline and fixed module-level bugs. Retrained the detector for weather and lighting.
+        Synchronous alerts used to stall the live stream; they now run in the background.
+      </p>
+      <figure>
+        <img src="assets/vision/crane-site.jpg" alt="Crane camera">
+      </figure>
+      <figure>
+        <img src="assets/vision/crane-overlay.jpg" alt="Crane overlay">
+      </figure>
+
+      <h2>Congestion monitoring</h2>
+      <p>
+        Vehicles in an ROI. Congestion starts when occupancy (or a track remaining still) exceeds a wall-clock threshold,
+        and ends only after a clear buffer so a brief gap does not split one session.
+        Off-the-shelf vehicle detectors failed on construction plant; fine-tuned on that mix without dropping cars.
+        Bounding-box jitter looked like motion, so occupancy replaced pixel-motion thresholds.
+      </p>
+      <figure>
+        <img src="assets/vision/congestion-site.jpg" alt="Congestion camera">
+      </figure>
+      <figure>
+        <img src="assets/vision/congestion-overlay.jpg" alt="Congestion overlay">
+      </figure>
+
+      <h2>Welding monitoring</h2>
+      <p>
+        Spark detection, then flicker / hard-negative filters to reject lamps and glare, then a second-stage vision model on the keyframe before the alert is posted.
+        Pose-based approaches could not separate welding from a flashlight. The verifier is only invoked on candidates; about 95% on internal eval.
+      </p>
+      <figure>
+        <img src="assets/vision/welding-site.jpg" alt="Welding camera">
+      </figure>
+      <figure>
+        <img src="assets/vision/welding-overlay.jpg" alt="Welding overlay">
+      </figure>
+
+      <h2>Road safety monitoring</h2>
+      <p>
+        Intrusion (people, animals, bicycles), missing helmet/vest, vehicles without a visible plate.
+        ROI is applied before inference. Alerts require a sliding window of hits, then a cooldown.
+        TensorRT on the edge box cut latency about 50%. Helmet/vest heads are attribute classifiers; aggressive random crops had been cutting off heads during training.
+        Plates occupy a small fraction of the box, so a synthetic paired set (same vehicle with and without a plate) was used.
+      </p>
+      <figure>
+        <img src="assets/vision/safety-site.jpg" alt="Road camera">
+      </figure>
+      <figure>
+        <img src="assets/vision/safety-overlay.jpg" alt="Road safety overlay">
+      </figure>
+
+      <h2>Forge</h2>
+      <p>
+        UI-driven deploy of selected vision features onto target edge devices, with a single view of what is running where.
+      </p>
+
+      <h2>Landslide monitoring</h2>
+      <p>
+        Vectorized hot loops on an inherited pipeline, noise-robust scoring, fewer false alerts, and bugfixes.
+      </p>
+    </main>
+
+    <footer>
+      msultanmasood@gmail.com · +92 300 785-4057
+    </footer>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
