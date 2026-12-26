@@ -198,6 +198,72 @@ flowchart TD
         <li>Select a device and a feature set in the UI; Forge pushes the config and starts the relevant processes on the target.</li>
         <li>Single view of what is running where and its current status.</li>
       </ul>
+
+      <h2 id="capstone">Capstone: Dexterous Object Picking</h2>
+      <ul>
+        <li>M.S. capstone at Worcester Polytechnic Institute with Dev Soni, advised by Dr. Berk Calli.</li>
+        <li>Parallel-jaw pick-and-place struggles with clutter and irregular objects. Here a Franka Emika Panda arm with a three-finger gripper chooses between five human-inspired skills, based on each object's shape and position.</li>
+        <li>One model detects the skill for each object, a second predicts the direction to execute it in.</li>
+      </ul>
+      <video autoplay muted loop playsinline controls src="assets/capstone/full-run.mp4"></video>
+      <p class="caption">Full run: clearing a cluttered table one object at a time</p>
+
+      <h3>The five skills</h3>
+      <div class="clips">
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/capstone/simple-pick.mp4"></video>
+          <figcaption>Simple pick</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/capstone/push-to-horizontal.mp4"></video>
+          <figcaption>Push to horizontal</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/capstone/flip.mp4"></video>
+          <figcaption>Flip</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/capstone/push-to-vertical.mp4"></video>
+          <figcaption>Push to vertical</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/capstone/slide-to-edge.mp4"></video>
+          <figcaption>Slide to edge</figcaption>
+        </figure>
+      </div>
+
+      <h3>Pipeline</h3>
+      <pre class="mermaid">
+flowchart TD
+  Scene["Scene capture: RGB and depth"] --> Skill["Skill detection: one of five skills per object"]
+  Scene --> Dir["Skill direction: (dx, dy) per object"]
+  Skill --> Assoc["Skill association"]
+  Dir --> Assoc
+  Assoc --> Seq["Skill sequencing"]
+  Seq --> Exec["Execute grasp"]
+      </pre>
+      <ul>
+        <li>Skill detection is a dual-backbone Mask R-CNN. RGB and depth features are fused, then used for segmentation and skill prediction.</li>
+        <li>Skill direction uses fused ResNet-50 features and a lightweight FCN to predict a direction vector per object.</li>
+        <li>Skills run in a fixed order: pick, push to horizontal, flip, slide to edge, push to vertical.</li>
+      </ul>
+      <figure>
+        <img src="assets/capstone/skill-detection.jpg" alt="Detected objects with masks and a predicted skill for each">
+        <figcaption>Skill detection: a mask and a predicted skill per object.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/capstone/skill-direction.jpg" alt="Detected objects with predicted direction arrows">
+        <figcaption>Skill direction: arrows show the predicted execution direction.</figcaption>
+      </figure>
+
+      <h3>Synthetic data and results</h3>
+      <ul>
+        <li>Generated labelled RGB-D scenes in IsaacSim, with domain randomization to improve sim-to-real transfer.</li>
+        <li>Training on only 1,000 synthetic images gave about 70% AP50 on real data.</li>
+        <li>Dataset: 1,700 RGB-D images (1,000 synthetic, 700 real). Detection accuracy: 96.1%. Direction accuracy: 92.85%.</li>
+      </ul>
+      <video autoplay muted loop playsinline controls src="assets/capstone/synthetic-scenes.mp4"></video>
+      <p class="caption">Domain randomization in IsaacSim</p>
     </main>
 
     <footer>
