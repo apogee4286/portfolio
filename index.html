@@ -82,18 +82,9 @@
         <li>SfM parameters: mask classes, feature type, feature matching method, cubemap face selection, image scale for poses vs training.</li>
         <li>3DGS parameters: training iterations, densification schedule, Gaussian pruning thresholds, training mask list.</li>
       </ul>
-      <pre class="mermaid">
-flowchart TD
-  Input["Photos, video, or 360 panoramas"] --> Sharp["Sharp-frame extraction"]
-  Sharp --> Dedup["Frame deduplication"]
-  Dedup --> Kind{"360 panorama?"}
-  Kind -->|yes| Cube["Cubemap of perspective views"]
-  Kind -->|no| Mask
-  Cube --> Mask["Masks"]
-  Mask --> Sfm["SfM: camera poses and sparse cloud"]
-  Sfm --> Train["3DGS training"]
-  Train --> Export["Export splat"]
-      </pre>
+      <figure class="diagram">
+        <img src="assets/3dgs/workflow.svg" width="800" height="300" alt="Gaussian splatting workflow: sharp-frame selection, deduplication, cubemap conversion for 360 input, and masking, followed by SfM, 3DGS training, and export.">
+      </figure>
 
       <h4>Inputs</h4>
       <ul>
@@ -167,17 +158,9 @@ flowchart TD
       <p class="caption">Registered scans: sparse map, camera positions, and matched frames</p>
 
       <h3>Cross-scan alignment</h3>
-      <pre class="mermaid">
-flowchart TD
-  A["Scan 1: 360 video"] --> SA["Visual SLAM"]
-  B["Scan 2: 360 video"] --> SB["Visual SLAM"]
-  SA -->|keyframes| R["Cross-scan relocalisation"]
-  SB -->|reference map| R
-  R -->|pose correspondences| T["Sim(3) estimation with outlier rejection"]
-  T --> G["Unified trajectories and point clouds"]
-  G --> M["Pose-gated frame matching"]
-  M --> P["Gemini progress report"]
-      </pre>
+      <figure class="diagram">
+        <img src="assets/alignment/pipeline.svg" width="800" height="256" alt="Cross-scan alignment: visual SLAM on each scan, cross-scan relocalisation, Sim(3) estimation, aligned scans, pose-gated frame matching, and the Gemini progress report.">
+      </figure>
       <ul>
         <li>Stella VSLAM reconstructs each scan independently from equirectangular video, producing a camera trajectory and a sparse point cloud.</li>
         <li>Scan 1 keyframes are relocalised in the scan 2 map, yielding pose correspondences between the two coordinate frames.</li>
@@ -386,6 +369,6 @@ flowchart TD
       msultanmasood@gmail.com &middot; +92 300 785-4057
     </footer>
   </div>
-  <script type="module" src="js/main.js?v=3"></script>
+  <script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>
