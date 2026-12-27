@@ -202,11 +202,11 @@ flowchart TD
       <h2 id="capstone">Capstone: Dexterous Object Picking</h2>
       <ul>
         <li>M.S. capstone at Worcester Polytechnic Institute with Dev Soni, advised by Dr. Berk Calli.</li>
-        <li>My part, perception: built the skill detection and the synthetic data pipeline.</li>
-        <li>My part, robot: built the ROS 1 pipeline that runs the system on the real robot, with MoveIt handling arm control, and ran the physical experiments.</li>
-        <li>My part, gripper: programmed how the gripper executes the skills, iteratively working out the finger angles and motor commands needed to achieve each one.</li>
-        <li>Parallel-jaw pick-and-place struggles with clutter and irregular objects. Here a Franka Emika Panda arm with a three-finger gripper chooses between five human-inspired skills, based on each object's shape and position.</li>
-        <li>One model detects the skill for each object, a second predicts the direction to execute it in.</li>
+        <li>Picks objects out of clutter using a Franka Emika Panda arm and a three-finger gripper, choosing one of five human-inspired skills based on each object's shape and position.</li>
+        <li>One model selects the skill for each object; a second predicts its direction.</li>
+        <li>Built the skill detection model and the synthetic data pipeline used to train it.</li>
+        <li>Developed the gripper motions for all five skills, iterating on finger angles and motor commands until each one worked.</li>
+        <li>Built the ROS 1 and MoveIt pipeline that runs the system on the real robot, and carried out the physical experiments.</li>
       </ul>
       <video autoplay muted loop playsinline controls src="assets/capstone/full-run.mp4"></video>
       <p class="caption">Full run: clearing a cluttered table one object at a time</p>
