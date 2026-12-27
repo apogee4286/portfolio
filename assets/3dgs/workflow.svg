@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 802 301" width="800" height="300" role="img">
+<style>text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;fill:#111;text-anchor:middle}.b{font-size:15px;font-weight:600}.s{font-size:13px}.g{font-size:16px;font-weight:600;fill:#5d6b4c;text-anchor:start}.a{fill:none;stroke:#111;stroke-width:1.7;marker-end:url(#m)}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#111" stroke-width="1.8"/></marker></defs>
+<rect x="-1" y="-1" width="802" height="301" fill="#fff"/>
+<rect x="140" y="0" width="660" height="122" rx="14" fill="#efffd9" stroke="#b9d994" stroke-width="1.2"/>
+<text x="154" y="25" class="g">Preprocessing</text>
+<rect x="140" y="176" width="660" height="122" rx="14" fill="#efffd9" stroke="#b9d994" stroke-width="1.2"/>
+<text x="154" y="201" class="g">Reconstruction</text>
+<rect x="0" y="40" width="112" height="64" rx="11" fill="#38b6ff"/><text x="56.0" y="68.0" class="b">Photos, video</text><text x="56.0" y="87.0" class="s">360 panoramas</text>
+<rect x="154" y="40" width="141" height="64" rx="11" fill="#ffde59"/><text x="224.5" y="68.0" class="b">Sharp frames</text><text x="224.5" y="87.0" class="s">from video</text>
+<rect x="317" y="40" width="141" height="64" rx="11" fill="#ffde59"/><text x="387.5" y="68.0" class="b">Deduplication</text><text x="387.5" y="87.0" class="s">near-identical frames</text>
+<rect x="480" y="40" width="141" height="64" rx="11" fill="#ffde59"/><text x="550.5" y="68.0" class="b">Cubemap</text><text x="550.5" y="87.0" class="s">360 only</text>
+<rect x="643" y="40" width="141" height="64" rx="11" fill="#ffde59"/><text x="713.5" y="68.0" class="b">Masks</text><text x="713.5" y="87.0" class="s">per stage</text>
+<rect x="154" y="216" width="194" height="64" rx="11" fill="#ffbd59"/><text x="251.0" y="244.0" class="b">SfM</text><text x="251.0" y="263.0" class="s">camera poses, sparse cloud</text>
+<rect x="372" y="216" width="194" height="64" rx="11" fill="#cb6ce6"/><text x="469.0" y="253.0" class="b">3DGS training</text>
+<rect x="590" y="216" width="194" height="64" rx="11" fill="#c1ff72"/><text x="687.0" y="244.0" class="b">Export</text><text x="687.0" y="263.0" class="s">splat and quality report</text>
+<path d="M112 72H152" class="a"/>
+<path d="M295 72H315" class="a"/>
+<path d="M458 72H478" class="a"/>
+<path d="M621 72H641" class="a"/>
+<path d="M713 104V146Q713 156 703 156H330Q320 156 320 166V214" class="a"/>
+<path d="M479 156Q469 156 469 166V214" class="a"/>
+<text x="600" y="147" class="s">images and masks</text>
+<path d="M348 248H370" class="a"/>
+<path d="M566 248H588" class="a"/>
+</svg>
