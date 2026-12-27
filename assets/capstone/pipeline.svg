@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200" role="img">
+<style>text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;fill:#111;text-anchor:middle}.b{font-size:15px;font-weight:600}.s{font-size:13px}.g{font-size:16px;font-weight:600;fill:#5d6b4c;text-anchor:start}.a{fill:none;stroke:#111;stroke-width:1.7;marker-end:url(#m)}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#111" stroke-width="1.8"/></marker></defs>
+<rect width="800" height="200" fill="#fff"/>
+<rect x="0" y="70" width="116" height="60" rx="11" fill="#38b6ff"/><text x="58.0" y="96.0" class="b">Scene capture</text><text x="58.0" y="115.0" class="s">RGB and depth</text>
+<rect x="150" y="14" width="196" height="64" rx="11" fill="#cb6ce6"/><text x="248.0" y="42.0" class="b">Skill detection</text><text x="248.0" y="61.0" class="s">dual-backbone Mask R-CNN</text>
+<rect x="150" y="122" width="196" height="64" rx="11" fill="#cb6ce6"/><text x="248.0" y="150.0" class="b">Skill direction</text><text x="248.0" y="169.0" class="s">ResNet-50 features, FCN</text>
+<rect x="414" y="70" width="112" height="60" rx="11" fill="#ffbd59"/><text x="470.0" y="96.0" class="b">Skill</text><text x="470.0" y="115.0" class="b">association</text>
+<rect x="554" y="70" width="112" height="60" rx="11" fill="#ffbd59"/><text x="610.0" y="96.0" class="b">Skill</text><text x="610.0" y="115.0" class="b">sequencing</text>
+<rect x="694" y="70" width="106" height="60" rx="11" fill="#c1ff72"/><text x="747.0" y="96.0" class="b">Execute</text><text x="747.0" y="115.0" class="b">grasp</text>
+<path d="M116 100H121Q131 100 131 90V56Q131 46 141 46H148" class="a"/>
+<path d="M116 100H121Q131 100 131 110V144Q131 154 141 154H148" class="a"/>
+<path d="M346 46H460Q470 46 470 56V68" class="a"/>
+<path d="M346 154H460Q470 154 470 144V132" class="a"/>
+<path d="M526 100H552" class="a"/>
+<path d="M666 100H692" class="a"/>
+<text x="406" y="37" class="s">mask, skill</text><text x="406" y="173" class="s">(dx, dy)</text>
+</svg>
