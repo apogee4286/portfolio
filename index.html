@@ -226,6 +226,15 @@ flowchart TD
         <img src="assets/vision/safety-overlay.jpg" alt="Road safety overlay">
       </figure>
 
+      <h2 id="phone-use">Phone usage detection</h2>
+      <ul>
+        <li>Runs on RTSP streams or recorded video: person detection, then pose estimation, then phone detection.</li>
+        <li>Each phone detected inside a person's bounding box is compared with that person's wrist and ear keypoints. Near-zero relative motion means the phone is moving with the hand or head, covering both handheld use and calls.</li>
+        <li>Phone use is flagged only when this holds for a minimum duration, which filters out brief handling.</li>
+      </ul>
+      <video autoplay muted loop playsinline controls src="assets/vision/phone-use.mp4"></video>
+      <p class="caption">Phone use flagged at a checkout counter (faces blurred)</p>
+
       <h2>Forge</h2>
       <ul>
         <li>Internal tool for deploying vision features to edge devices without touching the device directly.</li>
