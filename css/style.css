@@ -109,15 +109,30 @@ li + li {
 
 .toc div {
   display: grid;
-  grid-template-columns: 9.5rem 1fr;
+  grid-template-columns: 8.5rem 1fr;
   gap: 0.25rem 1rem;
   padding: 0.35rem 0;
 }
 
+.toc section + section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.toc h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.toc .toc-single {
+  grid-template-columns: 1fr;
+}
+
 .toc span {
-  font-weight: 600;
   font-size: 0.95rem;
-  line-height: 1.9rem;
+  line-height: 1.3;
+  padding-top: 0.3rem;
 }
 
 .toc ul {
