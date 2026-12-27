@@ -218,7 +218,7 @@
       <h2 id="road-safety">Road safety monitoring</h2>
       <ul>
         <li>Runs on Jetson devices. Detects lane intrusion (people, animals, bikes), missing PPE (helmet, vest), and vehicles without a visible license plate.</li>
-        <li>Base detector is PPYOLOE. Helmet, vest, and plate are lightweight classifiers on the same model rather than extra detectors: a second detector would not hold FPS on the Jetson. Tracking uses BotSort. A TensorRT engine cut latency by roughly 50%.</li>
+        <li>Base detector is PPYOLOE. Helmet, vest, and plate are lightweight classifiers on the same model rather than extra detectors: a second detector would not hold FPS on the Jetson. Tracking uses BotSort.</li>
         <li>Fixed a training-data bug that made helmet/vest labels unreliable. Built a synthetic paired dataset for plate detection to handle class imbalance and the small-object problem.</li>
       </ul>
       <figure>
