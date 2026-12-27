@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhammad Sultan</title>
   <meta name="description" content="Computer vision: 3D Gaussian splatting from photos and 360 video, plus live site cameras.">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <div class="wrap">
@@ -27,39 +27,43 @@
 
       <h1>Projects</h1>
       <nav class="toc" aria-label="Projects">
-        <div>
-          <span>3D Reconstruction</span>
-          <ul>
-            <li><a href="#gaussian-splatting">Gaussian Splatting</a></li>
-            <li><a href="#capture-360">360 Capture</a></li>
-            <li><a href="#alignment">Cross-Scan Alignment</a></li>
-          </ul>
-        </div>
-        <div>
-          <span>2D Vision</span>
-          <ul>
-            <li><a href="#vision">System Overview</a></li>
-            <li><a href="#crane">Crane Monitoring</a></li>
-            <li><a href="#congestion">Congestion</a></li>
-            <li><a href="#welding">Welding</a></li>
-            <li><a href="#road-safety">Road Safety</a></li>
-            <li><a href="#phone-use">Phone Usage</a></li>
-            <li><a href="#forge">Forge</a></li>
-          </ul>
-        </div>
-        <div>
-          <span>Robotics</span>
-          <ul>
-            <li><a href="#capstone">Dexterous Object Picking</a></li>
-            <li><a href="#waste-sorting">Robotic Waste Sorting</a></li>
-          </ul>
-        </div>
-        <div>
-          <span>Deep Learning</span>
-          <ul>
-            <li><a href="#depth-completion">Depth Completion</a></li>
-          </ul>
-        </div>
+        <section>
+          <h3>Professional Projects</h3>
+          <div>
+            <span>3D Reconstruction (3DGS)</span>
+            <ul>
+              <li><a href="#gaussian-splatting">Gaussian Splatting</a></li>
+              <li><a href="#capture-360">360 Capture</a></li>
+              <li><a href="#alignment">Cross-Scan Alignment</a></li>
+            </ul>
+          </div>
+          <div>
+            <span>2D Vision</span>
+            <ul>
+              <li><a href="#crane">Crane Monitoring</a></li>
+              <li><a href="#congestion">Congestion Monitoring</a></li>
+              <li><a href="#welding">Welding Monitoring</a></li>
+              <li><a href="#road-safety">Road Safety Monitoring</a></li>
+              <li><a href="#phone-use">Phone Usage Detection</a></li>
+              <li><a href="#forge">Forge</a></li>
+            </ul>
+          </div>
+        </section>
+        <section>
+          <h3>Academic Projects</h3>
+          <div>
+            <span>Robotics</span>
+            <ul>
+              <li><a href="#waste-sorting">Robots for Recycling</a></li>
+              <li><a href="#capstone">Capstone: Dexterous Object Picking</a></li>
+            </ul>
+          </div>
+          <div class="toc-single">
+            <ul>
+              <li><a href="#depth-completion">Depth Completion</a></li>
+            </ul>
+          </div>
+        </section>
       </nav>
 
       <h2 id="gaussian-splatting">Gaussian Splatting</h2>
@@ -346,12 +350,14 @@ flowchart TD
       <video autoplay muted loop playsinline controls src="assets/capstone/synthetic-scenes.mp4" width="598" height="480"></video>
       <p class="caption">Domain randomization in IsaacSim</p>
 
-      <h2 id="waste-sorting">Robotic Waste Sorting</h2>
+      <h2 id="waste-sorting">Robots for Recycling</h2>
       <ul>
         <li>Dual-gripper sorting cell: a Franka Emika Panda arm with a two-finger gripper attempts each item first, and a gantry-mounted suction gripper picks the items it fails to grasp.</li>
         <li>Faster R-CNN on an overhead RGB-D camera, calibrated to both robots, detects and classifies items by recycling category (metal, plastic, glass, paper), with a predefined bin position per category.</li>
         <li>Grasp poses come from a pre-trained grasp detection network. It was trained on light backgrounds and performed poorly on the black conveyor; inverting the RGB input reduced this domain gap and significantly improved grasp quality without retraining.</li>
       </ul>
+      <video autoplay muted loop playsinline controls src="assets/waste-sorting/final-system.mp4" width="1280" height="720"></video>
+      <p class="caption">Final system from the conveyor: a two-finger grasp, then a suction grasp on a crushed box (sped up)</p>
       <video autoplay muted loop playsinline controls src="assets/waste-sorting/full-run.mp4" width="1280" height="720"></video>
       <p class="caption">Two-finger and suction grippers clearing the conveyor (3x speed)</p>
       <video autoplay muted loop playsinline controls src="assets/waste-sorting/arm-picks.mp4" width="1280" height="720"></video>
@@ -405,6 +411,6 @@ flowchart TD
       msultanmasood@gmail.com &middot; +92 300 785-4057
     </footer>
   </div>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>
