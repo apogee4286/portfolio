@@ -120,35 +120,35 @@ flowchart TD
         <li>Export is a splat file plus a quality report: registration ratio, point count, and mean reprojection error.</li>
       </ul>
 
-      <h2 id="alignment">Aligning 360&deg; Site Walks</h2>
+      <h2 id="alignment">Cross-Scan Alignment for 360&deg; Site Capture</h2>
       <ul>
-        <li>Visual progress analysis compares two 360&deg; walks of the same construction site, recorded at different times. Designed the algorithm that aligns them, so the same spot can be compared before and after.</li>
-        <li>The walks follow different paths, and the site itself changes in between. Each reconstruction also has its own origin, orientation, and scale, so camera positions cannot be compared directly.</li>
+        <li>Designed the algorithm that registers two 360&deg; scans of a construction site, captured at different stages of the build, into a single coordinate frame for visual progress analysis.</li>
+        <li>Enables location-matched before/after comparison despite different camera paths and major structural changes between scans.</li>
       </ul>
       <video autoplay muted loop playsinline controls src="assets/alignment/aligned-walks.mp4"></video>
-      <p class="caption">Aligned walks: selecting a point on the path shows the matching frames from the earlier and later walk</p>
+      <p class="caption">Registered scans: sparse map, camera positions, and matched frames</p>
 
-      <h3>Algorithm</h3>
+      <h3>Registration pipeline</h3>
       <pre class="mermaid">
 flowchart TD
-  W1["Earlier walk"] --> S1["Visual SLAM: poses and map"]
-  W2["Later walk"] --> S2["Visual SLAM: poses and reference map"]
-  S1 --> Loc["Localise earlier keyframes in the reference map"]
-  S2 --> Loc
-  Loc --> Sim["Estimate Sim(3) transform, reject outliers"]
-  Sim --> Apply["Transform all earlier poses and points"]
-  Apply --> Match["Match frames by position and appearance"]
+  A["Scan 1: 360 video"] --> SA["Visual SLAM"]
+  B["Scan 2: 360 video"] --> SB["Visual SLAM"]
+  SA -->|keyframes| R["Cross-scan relocalisation"]
+  SB -->|reference map| R
+  R -->|pose correspondences| T["Sim(3) estimation with outlier rejection"]
+  T --> G["Unified trajectories and point clouds"]
+  G --> M["Pose-gated frame matching"]
       </pre>
       <ul>
-        <li><strong>SLAM on each walk.</strong> Stella VSLAM runs directly on the equirectangular video, giving a camera trajectory and a sparse 3D map per walk. The later walk is the reference.</li>
-        <li><strong>Register across walks.</strong> Keyframes from the earlier walk are localised inside the reference map. Each success gives the same camera pose in both coordinate systems.</li>
-        <li><strong>Solve for the transform.</strong> The best of these pose pairs are used to estimate one Sim(3) transform (rotation, translation, and scale), with outliers rejected. Scale has to be solved for because monocular SLAM does not recover it.</li>
-        <li><strong>Align.</strong> The transform is applied to the whole earlier walk, so keyframes that could not be localised are aligned too.</li>
-        <li><strong>Match frames.</strong> DINOv2 features find the most similar views across the two walks, and the aligned poses reject pairs that look alike but were taken in different parts of the site.</li>
+        <li>Stella VSLAM reconstructs each scan independently from equirectangular video, producing a camera trajectory and a sparse point cloud.</li>
+        <li>Scan 1 keyframes are relocalised in the scan 2 map, yielding pose correspondences between the two coordinate frames.</li>
+        <li>A Sim(3) transform is estimated from the strongest correspondences with outlier rejection, resolving rotation, translation, and monocular scale.</li>
+        <li>The transform maps the full scan 1 trajectory and point cloud into the scan 2 frame.</li>
+        <li>Frame pairs are retrieved with DINOv2 features and gated by aligned camera pose, rejecting false matches between visually similar areas of the site.</li>
       </ul>
       <figure>
-        <img src="assets/alignment/matched-pair.jpg" alt="The same spot on a construction site in two 360 walks, before and after steel columns were erected">
-        <figcaption>One matched pair: the same spot in the earlier walk (left) and the later walk (right).</figcaption>
+        <img src="assets/alignment/matched-pair.jpg" alt="Matched 360 frames from two scans of a construction site">
+        <figcaption>Matched frame pair: groundworks (scan 1) and steel erection (scan 2).</figcaption>
       </figure>
 
       <h2>2D Vision</h2>
