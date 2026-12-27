@@ -100,6 +100,64 @@ li + li {
   margin-top: 0.35rem;
 }
 
+.toc {
+  margin: 0 0 2.25rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.35rem 0;
+}
+
+.toc span {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.9rem;
+}
+
+.toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  margin: 0;
+}
+
+.toc a {
+  display: block;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+  border-color: var(--text);
+  text-decoration: none;
+}
+
+@media (max-width: 32rem) {
+  .toc div {
+    grid-template-columns: 1fr;
+  }
+}
+
+h2 {
+  scroll-margin-top: 1rem;
+}
+
 .meta {
   color: var(--muted);
   margin-bottom: 1.25rem;
@@ -108,6 +166,7 @@ li + li {
 video,
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -154,6 +213,24 @@ figcaption {
 .mermaid {
   margin: 1rem 0 1.25rem;
   overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
 }
 
 footer {
