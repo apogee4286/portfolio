@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 256" width="800" height="256" role="img">
+<style>text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;fill:#111;text-anchor:middle}.b{font-size:15px;font-weight:600}.s{font-size:13px}.g{font-size:16px;font-weight:600;fill:#5d6b4c;text-anchor:start}.a{fill:none;stroke:#111;stroke-width:1.7;marker-end:url(#m)}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#111" stroke-width="1.8"/></marker></defs>
+<rect width="800" height="256" fill="#fff"/>
+<rect x="0" y="14" width="104" height="64" rx="11" fill="#38b6ff"/><text x="52.0" y="42.0" class="b">Scan 1</text><text x="52.0" y="61.0" class="s">360 video</text>
+<rect x="132" y="14" width="116" height="64" rx="11" fill="#ffbd59"/><text x="190.0" y="42.0" class="b">Visual SLAM</text><text x="190.0" y="61.0" class="s">Stella VSLAM</text>
+<path d="M104 46H130" class="a"/>
+<rect x="0" y="122" width="104" height="64" rx="11" fill="#38b6ff"/><text x="52.0" y="150.0" class="b">Scan 2</text><text x="52.0" y="169.0" class="s">360 video</text>
+<rect x="132" y="122" width="116" height="64" rx="11" fill="#ffbd59"/><text x="190.0" y="150.0" class="b">Visual SLAM</text><text x="190.0" y="169.0" class="s">Stella VSLAM</text>
+<path d="M104 154H130" class="a"/>
+<rect x="318" y="68" width="136" height="64" rx="11" fill="#ffbd59"/><text x="386.0" y="96.0" class="b">Cross-scan</text><text x="386.0" y="115.0" class="b">relocalisation</text>
+<rect x="482" y="68" width="136" height="64" rx="11" fill="#ffbd59"/><text x="550.0" y="96.0" class="b">Sim(3) estimation</text><text x="550.0" y="115.0" class="s">outlier rejection</text>
+<rect x="646" y="68" width="154" height="64" rx="11" fill="#ffbd59"/><text x="723.0" y="96.0" class="b">Aligned scans</text><text x="723.0" y="115.0" class="s">trajectories, point clouds</text>
+<rect x="646" y="184" width="154" height="64" rx="11" fill="#cb6ce6"/><text x="723.0" y="212.0" class="b">Frame matching</text><text x="723.0" y="231.0" class="s">DINOv2, pose-gated</text>
+<rect x="482" y="184" width="136" height="64" rx="11" fill="#c1ff72"/><text x="550.0" y="212.0" class="b">Progress report</text><text x="550.0" y="231.0" class="s">Gemini</text>
+<path d="M248 46H376Q386 46 386 56V66" class="a"/>
+<path d="M248 154H376Q386 154 386 144V134" class="a"/>
+<text x="315" y="37" class="s">keyframes</text>
+<text x="315" y="173" class="s">reference map</text>
+<path d="M454 100H480" class="a"/>
+<path d="M618 100H644" class="a"/>
+<path d="M723 132V182" class="a"/>
+<path d="M646 216H620" class="a"/>
+</svg>
