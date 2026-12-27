@@ -3,8 +3,8 @@
 <defs><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#111" stroke-width="1.8"/></marker></defs>
 <rect width="800" height="200" fill="#fff"/>
 <rect x="0" y="70" width="116" height="60" rx="11" fill="#38b6ff"/><text x="58.0" y="96.0" class="b">Scene capture</text><text x="58.0" y="115.0" class="s">RGB and depth</text>
-<rect x="150" y="14" width="196" height="64" rx="11" fill="#cb6ce6"/><text x="248.0" y="42.0" class="b">Skill detection</text><text x="248.0" y="61.0" class="s">dual-backbone Mask R-CNN</text>
-<rect x="150" y="122" width="196" height="64" rx="11" fill="#cb6ce6"/><text x="248.0" y="150.0" class="b">Skill direction</text><text x="248.0" y="169.0" class="s">ResNet-50 features, FCN</text>
+<rect x="150" y="14" width="196" height="64" rx="11" fill="#cb6ce6"/><text x="248.0" y="42.0" class="b">Skill detection</text><text x="248.0" y="61.0" class="s">dual ResNet-50, Mask R-CNN</text>
+<rect x="150" y="122" width="196" height="64" rx="11" fill="#cb6ce6"/><text x="248.0" y="150.0" class="b">Skill direction</text><text x="248.0" y="169.0" class="s">dual ResNet-50, FCN</text>
 <rect x="414" y="70" width="112" height="60" rx="11" fill="#ffbd59"/><text x="470.0" y="96.0" class="b">Skill</text><text x="470.0" y="115.0" class="b">association</text>
 <rect x="554" y="70" width="112" height="60" rx="11" fill="#ffbd59"/><text x="610.0" y="96.0" class="b">Skill</text><text x="610.0" y="115.0" class="b">sequencing</text>
 <rect x="694" y="70" width="106" height="60" rx="11" fill="#c1ff72"/><text x="747.0" y="96.0" class="b">Execute</text><text x="747.0" y="115.0" class="b">grasp</text>
