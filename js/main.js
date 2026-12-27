@@ -1,16 +1,4 @@
-import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-
-mermaid.initialize({
-  startOnLoad: false,
-  theme: "neutral",
-  securityLevel: "loose",
-  flowchart: {
-    curve: "linear",
-    htmlLabels: true,
-  },
-});
-
-// Diagrams change the page height as they render. Keep a linked section in place
+// Fonts and media can shift the page as it loads. Keep a linked section in place
 // until the page settles or the visitor scrolls.
 let userScrolled = false;
 for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) {
@@ -27,13 +15,6 @@ const realign = () => {
 const observer = new ResizeObserver(realign);
 root.style.overflowAnchor = "none";
 observer.observe(document.body);
-
-const diagrams = document.querySelectorAll("pre.mermaid");
-if (diagrams.length > 0) {
-  await mermaid.run({
-    querySelector: "pre.mermaid",
-  });
-}
 
 setTimeout(() => {
   observer.disconnect();
