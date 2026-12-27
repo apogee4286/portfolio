@@ -201,6 +201,10 @@ flowchart TD
       <figure class="diagram">
         <img src="assets/vision/pipeline.svg?v=2" width="800" height="432" alt="Each camera has its own process: preprocess, inference, feature logic, annotate, then alerts and live view. Inference runs on TensorRT engines, served by Triton on a GPU server or on-device on a Jetson. An orchestrator manages the processes.">
       </figure>
+      <figure class="diagram">
+        <img src="assets/vision/features.svg" width="800" height="340" alt="Inference and feature logic for crane, congestion, and welding monitoring, from camera frames to alerts.">
+        <figcaption>Inference (purple) and feature logic (orange) for crane, congestion, and welding monitoring</figcaption>
+      </figure>
 
       <h2 id="crane">Crane monitoring</h2>
       <ul>
@@ -209,9 +213,6 @@ flowchart TD
       </ul>
       <figure>
         <img src="assets/vision/crane-site.jpg" width="1400" height="499" alt="Crane camera">
-      </figure>
-      <figure>
-        <img src="assets/vision/crane-overlay.jpg" width="1400" height="2680" alt="Crane overlay">
       </figure>
 
       <h2 id="congestion">Congestion monitoring</h2>
@@ -222,9 +223,6 @@ flowchart TD
       </ul>
       <figure>
         <img src="assets/vision/congestion-site.jpg" width="1400" height="675" alt="Congestion camera">
-      </figure>
-      <figure>
-        <img src="assets/vision/congestion-overlay.jpg" width="1400" height="2041" alt="Congestion overlay">
       </figure>
 
       <h2 id="welding">Welding monitoring</h2>
@@ -237,9 +235,6 @@ flowchart TD
       <figure>
         <img src="assets/vision/welding-site.jpg" width="1400" height="788" alt="Welding camera">
       </figure>
-      <figure>
-        <img src="assets/vision/welding-overlay.jpg" width="1400" height="2283" alt="Welding overlay">
-      </figure>
 
       <h2 id="road-safety">Road safety monitoring</h2>
       <ul>
@@ -250,8 +245,8 @@ flowchart TD
       <figure>
         <img src="assets/vision/safety-site.jpg" width="1400" height="641" alt="Road camera">
       </figure>
-      <figure>
-        <img src="assets/vision/safety-overlay.jpg" width="1400" height="2533" alt="Road safety overlay">
+      <figure class="diagram">
+        <img src="assets/vision/road-safety.svg" width="800" height="216" alt="Road safety pipeline on the Jetson: apply ROI, detect and track, classify PPE and license plates, filter by alert rules, then alerts and live view. The live config updates continuously.">
       </figure>
 
       <h2 id="phone-use">Phone usage detection</h2>
