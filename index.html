@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhammad Sultan</title>
   <meta name="description" content="Computer vision: 3D Gaussian splatting from photos and 360 video, plus live site cameras.">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <div class="wrap">
@@ -198,17 +198,9 @@ flowchart TD
         <li>Each camera runs an independent process: grab frame &rarr; preprocess &rarr; inference &rarr; feature logic &rarr; annotate and push alerts.</li>
         <li>Per-camera config specifies stream URI, ROI polygon, which features to enable, and alert thresholds. An orchestrator manages process lifecycles; a crash on one camera does not affect the others.</li>
       </ul>
-      <pre class="mermaid">
-flowchart TD
-  Cfg["Per-camera config\n(stream, ROI, features, thresholds)"] --> Proc["Camera process"]
-  Proc --> Triton["Triton inference server\n(shared GPU)"]
-  Triton --> Proc
-  Proc --> Crane["Crane usage"]
-  Proc --> Cong["Congestion events"]
-  Proc --> Weld["Welding alerts"]
-  Proc --> Live["Annotated live view"]
-  Orch["Orchestrator"] -.monitors/restarts.-> Proc
-      </pre>
+      <figure class="diagram">
+        <img src="assets/vision/pipeline.svg" width="800" height="432" alt="Each camera has its own process: preprocess, inference, feature logic, annotate, then alerts and live view. Inference runs on a Triton server or a TensorRT engine. An orchestrator manages the processes.">
+      </figure>
 
       <h2 id="crane">Crane monitoring</h2>
       <ul>
