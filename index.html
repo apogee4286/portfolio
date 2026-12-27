@@ -122,13 +122,14 @@ flowchart TD
 
       <h2 id="alignment">Cross-Scan Alignment for 360&deg; Site Capture</h2>
       <ul>
-        <li>Designed the algorithm that registers two 360&deg; scans of a construction site, captured at different stages of the build, into a single coordinate frame for visual progress analysis.</li>
+        <li>Construction progress monitoring from two 360&deg; scans of the same site, captured at different stages of the build.</li>
+        <li>Designed the algorithm that registers both scans into a single coordinate frame.</li>
         <li>Enables location-matched before/after comparison despite different camera paths and major structural changes between scans.</li>
       </ul>
       <video autoplay muted loop playsinline controls src="assets/alignment/aligned-walks.mp4"></video>
       <p class="caption">Registered scans: sparse map, camera positions, and matched frames</p>
 
-      <h3>Registration pipeline</h3>
+      <h3>Pipeline</h3>
       <pre class="mermaid">
 flowchart TD
   A["Scan 1: 360 video"] --> SA["Visual SLAM"]
@@ -138,6 +139,7 @@ flowchart TD
   R -->|pose correspondences| T["Sim(3) estimation with outlier rejection"]
   T --> G["Unified trajectories and point clouds"]
   G --> M["Pose-gated frame matching"]
+  M --> P["Gemini progress report"]
       </pre>
       <ul>
         <li>Stella VSLAM reconstructs each scan independently from equirectangular video, producing a camera trajectory and a sparse point cloud.</li>
@@ -145,6 +147,7 @@ flowchart TD
         <li>A Sim(3) transform is estimated from the strongest correspondences with outlier rejection, resolving rotation, translation, and monocular scale.</li>
         <li>The transform maps the full scan 1 trajectory and point cloud into the scan 2 frame.</li>
         <li>Frame pairs are retrieved with DINOv2 features and gated by aligned camera pose, rejecting false matches between visually similar areas of the site.</li>
+        <li>Gemini analyses the matched pairs and generates a site report highlighting current progress and any visible issues.</li>
       </ul>
       <figure>
         <img src="assets/alignment/matched-pair.jpg" alt="Matched 360 frames from two scans of a construction site">
