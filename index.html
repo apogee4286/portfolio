@@ -305,7 +305,7 @@ flowchart TD
       <h2 id="waste-sorting">Robotic Waste Sorting</h2>
       <ul>
         <li>Dual-gripper sorting cell: a Franka Emika Panda arm with a two-finger gripper attempts each item first, and a gantry-mounted suction gripper picks the items it fails to grasp.</li>
-        <li>Faster R-CNN on an overhead RGB-D camera, calibrated to both robots, detects and classifies items by recycling category (metal, non-metal, glass, paper), with a predefined bin position per category.</li>
+        <li>Faster R-CNN on an overhead RGB-D camera, calibrated to both robots, detects and classifies items by recycling category (metal, plastic, glass, paper), with a predefined bin position per category.</li>
         <li>Grasp poses come from a pre-trained grasp detection network. It was trained on light backgrounds and performed poorly on the black conveyor; inverting the RGB input reduced this domain gap and significantly improved grasp quality without retraining.</li>
       </ul>
       <video autoplay muted loop playsinline controls src="assets/waste-sorting/full-run.mp4"></video>
