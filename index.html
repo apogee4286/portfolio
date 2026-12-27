@@ -120,6 +120,37 @@ flowchart TD
         <li>Export is a splat file plus a quality report: registration ratio, point count, and mean reprojection error.</li>
       </ul>
 
+      <h2 id="alignment">Aligning 360&deg; Site Walks</h2>
+      <ul>
+        <li>Visual progress analysis compares two 360&deg; walks of the same construction site, recorded at different times. Designed the algorithm that aligns them, so the same spot can be compared before and after.</li>
+        <li>The walks follow different paths, and the site itself changes in between. Each reconstruction also has its own origin, orientation, and scale, so camera positions cannot be compared directly.</li>
+      </ul>
+      <video autoplay muted loop playsinline controls src="assets/alignment/aligned-walks.mp4"></video>
+      <p class="caption">Aligned walks: selecting a point on the path shows the matching frames from the earlier and later walk</p>
+
+      <h3>Algorithm</h3>
+      <pre class="mermaid">
+flowchart TD
+  W1["Earlier walk"] --> S1["Visual SLAM: poses and map"]
+  W2["Later walk"] --> S2["Visual SLAM: poses and reference map"]
+  S1 --> Loc["Localise earlier keyframes in the reference map"]
+  S2 --> Loc
+  Loc --> Sim["Estimate Sim(3) transform, reject outliers"]
+  Sim --> Apply["Transform all earlier poses and points"]
+  Apply --> Match["Match frames by position and appearance"]
+      </pre>
+      <ul>
+        <li><strong>SLAM on each walk.</strong> Stella VSLAM runs directly on the equirectangular video, giving a camera trajectory and a sparse 3D map per walk. The later walk is the reference.</li>
+        <li><strong>Register across walks.</strong> Keyframes from the earlier walk are localised inside the reference map. Each success gives the same camera pose in both coordinate systems.</li>
+        <li><strong>Solve for the transform.</strong> The best of these pose pairs are used to estimate one Sim(3) transform (rotation, translation, and scale), with outliers rejected. Scale has to be solved for because monocular SLAM does not recover it.</li>
+        <li><strong>Align.</strong> The transform is applied to the whole earlier walk, so keyframes that could not be localised are aligned too.</li>
+        <li><strong>Match frames.</strong> DINOv2 features find the most similar views across the two walks, and the aligned poses reject pairs that look alike but were taken in different parts of the site.</li>
+      </ul>
+      <figure>
+        <img src="assets/alignment/matched-pair.jpg" alt="The same spot on a construction site in two 360 walks, before and after steel columns were erected">
+        <figcaption>One matched pair: the same spot in the earlier walk (left) and the later walk (right).</figcaption>
+      </figure>
+
       <h2>2D Vision</h2>
       <ul>
         <li>Live RTSP streams from construction-site cameras, processed either on an NVIDIA Jetson or on a GPU server.</li>
