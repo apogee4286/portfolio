@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhammad Sultan</title>
   <meta name="description" content="Computer vision: 3D Gaussian splatting from photos and 360 video, plus live site cameras.">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <div class="wrap">
@@ -55,6 +55,7 @@
             <ul>
               <li><a href="#capstone">Capstone: Dexterous Object Picking</a></li>
               <li><a href="#waste-sorting">Robots for Recycling</a></li>
+              <li><a href="#motion-planning">Decentralized Motion Planning</a></li>
             </ul>
           </div>
           <div>
@@ -331,6 +332,38 @@
       <p class="caption">Two-finger grasps from clutter (2x speed)</p>
       <video autoplay muted loop playsinline controls src="assets/waste-sorting/suction-picks.mp4" width="1280" height="720"></video>
       <p class="caption">Suction grasps on boxes (4x speed)</p>
+
+      <h2 id="motion-planning">Decentralized Motion Planning</h2>
+      <ul>
+        <li>Python implementation of Reciprocal Velocity Obstacles (van den Berg et al., ICRA 2008) for multi-robot collision avoidance. Each agent plans independently from its neighbors' positions and velocities, with no central planner.</li>
+        <li>At every time step, each agent samples reachable velocities and picks the one that best trades off time to collision against deviation from its preferred velocity.</li>
+        <li>Agents share avoidance equally with each other and take full responsibility around static and moving obstacles.</li>
+        <li>With 12 agents crossing a circle, RVO was collision-free in all 10 randomized runs, while standard velocity obstacles (VO) had collisions in every run. RVO also cut total velocity change by 42%, giving smoother paths.</li>
+      </ul>
+      <div class="clips pair">
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/rvo/vo-circle.mp4" width="542" height="542"></video>
+          <figcaption>VO: 12 agents crossing a circle</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/rvo/rvo-circle.mp4" width="542" height="542"></video>
+          <figcaption>RVO: same scenario</figcaption>
+        </figure>
+      </div>
+      <div class="clips square">
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/rvo/rvo-crossing.mp4" width="542" height="542"></video>
+          <figcaption>RVO: two groups of 12 crossing</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/rvo/rvo-obstacles.mp4" width="542" height="542"></video>
+          <figcaption>RVO: static and moving obstacles (gray)</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline controls src="assets/rvo/rvo-swap.mp4" width="542" height="542"></video>
+          <figcaption>RVO: head-on swap</figcaption>
+        </figure>
+      </div>
 
       <h2 id="depth-completion">Depth Completion with Monocular Priors</h2>
       <ul>
