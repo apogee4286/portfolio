@@ -369,31 +369,20 @@ flowchart TD
       <ul>
         <li>Deep learning course project at WPI (team of four): predicting dense depth from an RGB image, a semantic mask, and sparse LiDAR on the KITTI Depth Completion dataset.</li>
         <li>Integrated monocular depth priors from DepthAnythingV2 into SemAttNet, a three-branch depth completion network. Sparse LiDAR anchors the metric scale that monocular depth lacks.</li>
-        <li><b>Model 1:</b> feeds the DepthAnythingV2 depth map into SemAttNet's depth-guided branch, fine-tuned from the original checkpoint.</li>
-        <li><b>Model 2:</b> a more compact network that drops the depth-guided branch. Intermediate DepthAnythingV2 features are fused with RGB and semantic encoder features through attention, followed by a single shared decoder and CSPN++ refinement.</li>
-        <li>Model 2 came within 12% of the full-data SemAttNet baseline on both RMSE and MAE while training on a 15% subset of KITTI, resampled every five epochs.</li>
+        <li>Replaced SemAttNet's depth-guided branch, giving a more compact network: intermediate DepthAnythingV2 features are fused with RGB and semantic encoder features through attention, followed by a single shared decoder and CSPN++ refinement.</li>
+        <li>Came within 12% of the full-data SemAttNet baseline on both RMSE and MAE while training on a 15% subset of KITTI, resampled every five epochs.</li>
       </ul>
-      <h3>Model 2 architecture</h3>
-      <pre class="mermaid">
-flowchart TD
-  RGB["RGB image + sparse LiDAR"] --> RE["RGB encoder"]
-  Sem["Semantic mask + sparse LiDAR"] --> SE["Semantic encoder"]
-  Img["RGB image"] --> DA["DepthAnythingV2\n(depth features)"]
-  DA --> FA["Feature adapter (CNN)"]
-  RE --> AFB["Attention-based fusion"]
-  SE --> AFB
-  FA --> AFB
-  AFB --> Dec["Shared decoder"]
-  Dec --> CSPN["CSPN++ refinement"]
-  CSPN --> Out["Dense depth map"]
-      </pre>
+      <h3>Architecture</h3>
+      <figure>
+        <img src="assets/depth-completion/architecture.png" width="1544" height="762" alt="Network architecture: DepthAnythingV2 features, an RGB encoder and a semantic encoder feed an attention-based fusion block, then a decoder and CSPN++ refinement produce dense depth">
+        <figcaption>DepthAnythingV2 features, RGB, and semantics fused in an attention-based fusion block (AFB)</figcaption>
+      </figure>
       <h3>Results</h3>
       <table>
         <thead><tr><th>Model</th><th>Training data</th><th>RMSE (mm)</th><th>MAE (mm)</th></tr></thead>
         <tbody>
           <tr><td>SemAttNet (baseline)</td><td>Full</td><td>738.1</td><td>204.5</td></tr>
-          <tr><td>Model 1</td><td>15%</td><td>953.5</td><td>310.5</td></tr>
-          <tr><td>Model 2</td><td>15%, resampled</td><td>819.9</td><td>228.4</td></tr>
+          <tr><td>Ours</td><td>15%, resampled</td><td>819.9</td><td>228.4</td></tr>
         </tbody>
       </table>
       <p class="caption">KITTI validation error (lower is better)</p>
@@ -402,8 +391,8 @@ flowchart TD
         <figcaption>Inputs: RGB image, semantic mask, sparse LiDAR depth</figcaption>
       </figure>
       <figure>
-        <img src="assets/depth-completion/model2-output.png" width="1185" height="164" alt="Model 2 dense depth prediction next to sparse ground truth">
-        <figcaption>Model 2 dense prediction (left) and sparse ground truth (right); red is far, blue is near</figcaption>
+        <img src="assets/depth-completion/output.png" width="1185" height="164" alt="Dense depth prediction next to sparse ground truth">
+        <figcaption>Dense prediction (left) and sparse ground truth (right); red is far, blue is near</figcaption>
       </figure>
     </main>
 
