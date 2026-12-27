@@ -193,13 +193,13 @@ flowchart TD
       <h2 id="vision">2D Vision</h2>
       <ul>
         <li>Live RTSP streams from construction-site cameras, processed either on an NVIDIA Jetson or on a GPU server.</li>
-        <li>Two deployment modes. On edge devices the models run as TensorRT engines. On GPU servers, a Triton inference server hosts the backends; camera processes send frames over gRPC and do not hold model weights themselves.</li>
+        <li>Two deployment modes, both running TensorRT engines. An edge device runs a single instance of each feature, so the engines run on-device. A GPU server runs many instances of the same feature, so a shared Triton inference server hosts the models; each feature calls it over gRPC and holds no model weights itself.</li>
         <li>Triton can batch frames from multiple cameras through a single model. For a feature like crane monitoring, one generalised detector serves every site, which cuts VRAM use and parallelises inference.</li>
         <li>Each camera runs an independent process: grab frame &rarr; preprocess &rarr; inference &rarr; feature logic &rarr; annotate and push alerts.</li>
         <li>Per-camera config specifies stream URI, ROI polygon, which features to enable, and alert thresholds. An orchestrator manages process lifecycles; a crash on one camera does not affect the others.</li>
       </ul>
       <figure class="diagram">
-        <img src="assets/vision/pipeline.svg" width="800" height="432" alt="Each camera has its own process: preprocess, inference, feature logic, annotate, then alerts and live view. Inference runs on a Triton server or a TensorRT engine. An orchestrator manages the processes.">
+        <img src="assets/vision/pipeline.svg?v=2" width="800" height="432" alt="Each camera has its own process: preprocess, inference, feature logic, annotate, then alerts and live view. Inference runs on TensorRT engines, served by Triton on a GPU server or on-device on a Jetson. An orchestrator manages the processes.">
       </figure>
 
       <h2 id="crane">Crane monitoring</h2>
