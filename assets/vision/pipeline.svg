@@ -24,9 +24,9 @@
 <path d="M639 181H674Q684 181 684 171V153Q684 143 694 143H704" class="a"/>
 <path d="M639 181H674Q684 181 684 191V211Q684 221 694 221H704" class="a"/>
 <rect x="130" y="312" width="520" height="116" rx="14" fill="#f6e9fb" stroke="#d9b3e6" stroke-width="1.2"/>
-<text x="146" y="338" class="g" style="fill:#7a5688">Inference backend</text>
-<rect x="146" y="352" width="268" height="60" rx="11" fill="#cb6ce6"/><text x="280.0" y="379.0" class="b">Triton server</text><text x="280.0" y="398.0" class="s">GPU server, batches across cameras</text>
-<rect x="456" y="352" width="178" height="60" rx="11" fill="#cb6ce6"/><text x="545.0" y="379.0" class="b">TensorRT engine</text><text x="545.0" y="398.0" class="s">Jetson, on-device</text>
+<text x="146" y="338" class="g" style="fill:#7a5688">Inference backend (TensorRT engines)</text>
+<rect x="146" y="352" width="268" height="60" rx="11" fill="#cb6ce6"/><text x="280.0" y="379.0" class="b">GPU server: Triton</text><text x="280.0" y="398.0" class="s">shared by all feature instances</text>
+<rect x="456" y="352" width="178" height="60" rx="11" fill="#cb6ce6"/><text x="545.0" y="379.0" class="b">Jetson: on-device</text><text x="545.0" y="398.0" class="s">one instance per feature</text>
 <text x="435" y="387" class="s">or</text>
 <path d="M311 210V310" class="a"/>
 <path d="M339 312V212" class="a"/>
