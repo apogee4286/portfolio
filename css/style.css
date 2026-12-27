@@ -240,8 +240,7 @@ figcaption {
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
 }
 
-.pair video,
-.square video {
+.pair video {
   aspect-ratio: 1;
 }
 
