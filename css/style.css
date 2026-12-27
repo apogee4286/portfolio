@@ -209,6 +209,15 @@ figure img {
   background: #f4f4f4;
 }
 
+.diagram {
+  overflow-x: auto;
+}
+
+.diagram img {
+  min-width: 36rem;
+  background: none;
+}
+
 figcaption {
   color: var(--muted);
   font-size: 0.85rem;
