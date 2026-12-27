@@ -26,16 +26,51 @@
       </p>
 
       <h1>Projects</h1>
+      <nav class="toc" aria-label="Projects">
+        <div>
+          <span>3D Reconstruction</span>
+          <ul>
+            <li><a href="#gaussian-splatting">Gaussian Splatting</a></li>
+            <li><a href="#capture-360">360 Capture</a></li>
+            <li><a href="#alignment">Cross-Scan Alignment</a></li>
+          </ul>
+        </div>
+        <div>
+          <span>2D Vision</span>
+          <ul>
+            <li><a href="#vision">System Overview</a></li>
+            <li><a href="#crane">Crane Monitoring</a></li>
+            <li><a href="#congestion">Congestion</a></li>
+            <li><a href="#welding">Welding</a></li>
+            <li><a href="#road-safety">Road Safety</a></li>
+            <li><a href="#phone-use">Phone Usage</a></li>
+            <li><a href="#forge">Forge</a></li>
+          </ul>
+        </div>
+        <div>
+          <span>Robotics</span>
+          <ul>
+            <li><a href="#capstone">Dexterous Object Picking</a></li>
+            <li><a href="#waste-sorting">Robotic Waste Sorting</a></li>
+          </ul>
+        </div>
+        <div>
+          <span>Deep Learning</span>
+          <ul>
+            <li><a href="#depth-completion">Depth Completion</a></li>
+          </ul>
+        </div>
+      </nav>
 
-      <h2>Gaussian Splatting</h2>
+      <h2 id="gaussian-splatting">Gaussian Splatting</h2>
       <ul>
         <li>Full pipeline for building a 3D Gaussian splat from perspective or 360 images/videos.</li>
         <li>Handles the full preprocessing chain before SfM: sharp frame selection from video, frame deduplication, cubemap conversion for 360 input, and masking.</li>
         <li>Single config drives the run with tunable parameters for both SfM and 3DGS, so the same pipeline adapts to different scene types without code changes.</li>
       </ul>
-      <video autoplay muted loop playsinline controls src="assets/3dgs/pyramid-colmap.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/3dgs/pyramid-colmap.mp4" width="1280" height="680"></video>
       <p class="caption">1. SfM: camera poses and sparse point cloud</p>
-      <video autoplay muted loop playsinline controls src="assets/3dgs/pyramid-splat.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/3dgs/pyramid-splat.mp4" width="1280" height="662"></video>
       <p class="caption">2. After 3DGS training (pyramid, perspective photos)</p>
 
       <h2>Workflow</h2>
@@ -56,20 +91,20 @@ flowchart TD
   Train --> Export["Export splat"]
       </pre>
 
-      <h2>360 capture, stage by stage</h2>
+      <h2 id="capture-360">360 capture, stage by stage</h2>
       <figure>
-        <img src="assets/3dgs/panorama.jpg" alt="Equirectangular panorama">
+        <img src="assets/3dgs/panorama.jpg" width="1600" height="800" alt="Equirectangular panorama">
         <figcaption>Equirectangular panorama (or a frame from 360&deg; video).</figcaption>
       </figure>
       <figure>
-        <img src="assets/3dgs/cubemap.jpg" alt="Cubemap">
+        <img src="assets/3dgs/cubemap.jpg" width="1400" height="1050" alt="Cubemap">
         <figcaption>Cubemap. Top and bottom faces can skip pose estimation &mdash; they often have too little texture for reliable features.</figcaption>
       </figure>
       <figure>
-        <img src="assets/3dgs/mask.png" alt="Masks">
+        <img src="assets/3dgs/mask.png" width="1600" height="800" alt="Masks">
         <figcaption>Black = ignore. SfM masks: sky, water, people, vehicles. Training masks: usually moving objects only, so we still get the full scene in the splat.</figcaption>
       </figure>
-      <video autoplay muted loop playsinline controls src="assets/3dgs/tower-splat.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/3dgs/tower-splat.mp4" width="1280" height="720"></video>
       <p class="caption">Tower splat (same 360&deg; capture after 3DGS training)</p>
 
       <h3>Inputs</h3>
@@ -126,7 +161,7 @@ flowchart TD
         <li>Designed the algorithm that registers both scans into a single coordinate frame.</li>
         <li>Enables location-matched before/after comparison despite different camera paths and major structural changes between scans.</li>
       </ul>
-      <video autoplay muted loop playsinline controls src="assets/alignment/aligned-walks.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/alignment/aligned-walks.mp4" width="1404" height="1028"></video>
       <p class="caption">Registered scans: sparse map, camera positions, and matched frames</p>
 
       <h3>Pipeline</h3>
@@ -150,11 +185,11 @@ flowchart TD
         <li>Gemini analyses the matched pairs and generates a site report highlighting current progress and any visible issues.</li>
       </ul>
       <figure>
-        <img src="assets/alignment/matched-pair.jpg" alt="Matched 360 frames from two scans of a construction site">
+        <img src="assets/alignment/matched-pair.jpg" width="1404" height="370" alt="Matched 360 frames from two scans of a construction site">
         <figcaption>Matched frame pair: groundworks (scan 1) and steel erection (scan 2).</figcaption>
       </figure>
 
-      <h2>2D Vision</h2>
+      <h2 id="vision">2D Vision</h2>
       <ul>
         <li>Live RTSP streams from construction-site cameras, processed either on an NVIDIA Jetson or on a GPU server.</li>
         <li>Two deployment modes. On edge devices the models run as TensorRT engines. On GPU servers, a Triton inference server hosts the backends; camera processes send frames over gRPC and do not hold model weights themselves.</li>
@@ -174,32 +209,32 @@ flowchart TD
   Orch["Orchestrator"] -.monitors/restarts.-> Proc
       </pre>
 
-      <h2>Crane monitoring</h2>
+      <h2 id="crane">Crane monitoring</h2>
       <ul>
         <li>Detects the structural parts of a tower crane (jib, mast, tower body, counterweight, hook) and classifies it as operating or idle.</li>
         <li>Crane uptime and downtime are sent to the dashboard in real time.</li>
       </ul>
       <figure>
-        <img src="assets/vision/crane-site.jpg" alt="Crane camera">
+        <img src="assets/vision/crane-site.jpg" width="1400" height="499" alt="Crane camera">
       </figure>
       <figure>
-        <img src="assets/vision/crane-overlay.jpg" alt="Crane overlay">
+        <img src="assets/vision/crane-overlay.jpg" width="1400" height="2680" alt="Crane overlay">
       </figure>
 
-      <h2>Congestion monitoring</h2>
+      <h2 id="congestion">Congestion monitoring</h2>
       <ul>
         <li>Detects and tracks vehicles inside a defined ROI. A congestion event starts when vehicles remain in the ROI long enough; a short gap does not split one event into two.</li>
         <li>Fine-tuned the vehicle detector on construction plant.</li>
         <li>When congestion starts or ends, an alert is sent to the dashboard.</li>
       </ul>
       <figure>
-        <img src="assets/vision/congestion-site.jpg" alt="Congestion camera">
+        <img src="assets/vision/congestion-site.jpg" width="1400" height="675" alt="Congestion camera">
       </figure>
       <figure>
-        <img src="assets/vision/congestion-overlay.jpg" alt="Congestion overlay">
+        <img src="assets/vision/congestion-overlay.jpg" width="1400" height="2041" alt="Congestion overlay">
       </figure>
 
-      <h2>Welding monitoring</h2>
+      <h2 id="welding">Welding monitoring</h2>
       <ul>
         <li>Three-stage pipeline. Stage 1 is a loose spark detector: high recall, so some false positives are expected.</li>
         <li>Stage 2 filters obvious false positives with flicker logic and brightness heuristics (lamps, glare, and other steady lights).</li>
@@ -207,35 +242,35 @@ flowchart TD
         <li>A VLM cannot run on every frame. The loose detector produces spark-like events; Gemini only sees those frames, so it runs at a much lower rate than the stream.</li>
       </ul>
       <figure>
-        <img src="assets/vision/welding-site.jpg" alt="Welding camera">
+        <img src="assets/vision/welding-site.jpg" width="1400" height="788" alt="Welding camera">
       </figure>
       <figure>
-        <img src="assets/vision/welding-overlay.jpg" alt="Welding overlay">
+        <img src="assets/vision/welding-overlay.jpg" width="1400" height="2283" alt="Welding overlay">
       </figure>
 
-      <h2>Road safety monitoring</h2>
+      <h2 id="road-safety">Road safety monitoring</h2>
       <ul>
         <li>Runs on Jetson devices. Detects lane intrusion (people, animals, bikes), missing PPE (helmet, vest), and vehicles without a visible license plate.</li>
         <li>Base detector is PPYOLOE. Helmet, vest, and plate are lightweight classifiers on the same model rather than extra detectors: a second detector would not hold FPS on the Jetson. Tracking uses BotSort. A TensorRT engine cut latency by roughly 50%.</li>
         <li>Fixed a training-data bug that made helmet/vest labels unreliable. Built a synthetic paired dataset for plate detection to handle class imbalance and the small-object problem.</li>
       </ul>
       <figure>
-        <img src="assets/vision/safety-site.jpg" alt="Road camera">
+        <img src="assets/vision/safety-site.jpg" width="1400" height="641" alt="Road camera">
       </figure>
       <figure>
-        <img src="assets/vision/safety-overlay.jpg" alt="Road safety overlay">
+        <img src="assets/vision/safety-overlay.jpg" width="1400" height="2533" alt="Road safety overlay">
       </figure>
 
       <h2 id="phone-use">Phone usage detection</h2>
       <ul>
-        <li>Runs on RTSP streams or recorded video: person detection, then pose estimation, then phone detection.</li>
-        <li>Each phone detected inside a person's bounding box is compared with that person's wrist and ear keypoints. Near-zero relative motion means the phone is moving with the hand or head, covering both handheld use and calls.</li>
-        <li>Phone use is flagged only when this holds for a minimum duration, which filters out brief handling.</li>
+        <li>Multi-stage pipeline on live RTSP streams or recorded video, combining person detection, pose estimation and phone detection.</li>
+        <li>Associates each phone with a person and measures its motion relative to their wrist and ear keypoints. Near-zero relative motion indicates handheld use or a call.</li>
+        <li>A minimum-duration threshold confirms sustained use before an event is flagged, suppressing false alerts from brief handling.</li>
       </ul>
-      <video autoplay muted loop playsinline controls src="assets/vision/phone-use.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/vision/phone-use.mp4" width="1024" height="768"></video>
       <p class="caption">Phone use flagged at a checkout counter (faces blurred)</p>
 
-      <h2>Forge</h2>
+      <h2 id="forge">Forge</h2>
       <ul>
         <li>Internal tool for deploying vision features to edge devices without touching the device directly.</li>
         <li>Select a device and a feature set in the UI; Forge pushes the config and starts the relevant processes on the target.</li>
@@ -251,29 +286,29 @@ flowchart TD
         <li>Developed the gripper motions for all five skills, iterating on finger angles and motor commands until each one worked.</li>
         <li>Built the ROS 1 and MoveIt pipeline that runs the system on the real robot, and carried out the physical experiments.</li>
       </ul>
-      <video autoplay muted loop playsinline controls src="assets/capstone/full-run.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/capstone/full-run.mp4" width="1280" height="720"></video>
       <p class="caption">Full run: clearing a cluttered table one object at a time</p>
 
       <h3>The five skills</h3>
       <div class="clips">
         <figure>
-          <video autoplay muted loop playsinline controls src="assets/capstone/simple-pick.mp4"></video>
+          <video autoplay muted loop playsinline controls src="assets/capstone/simple-pick.mp4" width="640" height="786"></video>
           <figcaption>Simple pick</figcaption>
         </figure>
         <figure>
-          <video autoplay muted loop playsinline controls src="assets/capstone/push-to-horizontal.mp4"></video>
+          <video autoplay muted loop playsinline controls src="assets/capstone/push-to-horizontal.mp4" width="640" height="754"></video>
           <figcaption>Push to horizontal</figcaption>
         </figure>
         <figure>
-          <video autoplay muted loop playsinline controls src="assets/capstone/flip.mp4"></video>
+          <video autoplay muted loop playsinline controls src="assets/capstone/flip.mp4" width="640" height="770"></video>
           <figcaption>Flip</figcaption>
         </figure>
         <figure>
-          <video autoplay muted loop playsinline controls src="assets/capstone/push-to-vertical.mp4"></video>
+          <video autoplay muted loop playsinline controls src="assets/capstone/push-to-vertical.mp4" width="640" height="810"></video>
           <figcaption>Push to vertical</figcaption>
         </figure>
         <figure>
-          <video autoplay muted loop playsinline controls src="assets/capstone/slide-to-edge.mp4"></video>
+          <video autoplay muted loop playsinline controls src="assets/capstone/slide-to-edge.mp4" width="640" height="746"></video>
           <figcaption>Slide to edge</figcaption>
         </figure>
       </div>
@@ -294,11 +329,11 @@ flowchart TD
         <li>Skills run in a fixed order: pick, push to horizontal, flip, slide to edge, push to vertical.</li>
       </ul>
       <figure>
-        <img src="assets/capstone/skill-detection.jpg" alt="Detected objects with masks and a predicted skill for each">
+        <img src="assets/capstone/skill-detection.jpg" width="1536" height="864" alt="Detected objects with masks and a predicted skill for each">
         <figcaption>Skill detection: a mask and a predicted skill per object.</figcaption>
       </figure>
       <figure>
-        <img src="assets/capstone/skill-direction.jpg" alt="Detected objects with predicted direction arrows">
+        <img src="assets/capstone/skill-direction.jpg" width="1536" height="864" alt="Detected objects with predicted direction arrows">
         <figcaption>Skill direction: arrows show the predicted execution direction.</figcaption>
       </figure>
 
@@ -308,7 +343,7 @@ flowchart TD
         <li>Training on only 1,000 synthetic images gave about 70% AP50 on real data.</li>
         <li>Dataset: 1,700 RGB-D images (1,000 synthetic, 700 real). Detection accuracy: 96.1%. Direction accuracy: 92.85%.</li>
       </ul>
-      <video autoplay muted loop playsinline controls src="assets/capstone/synthetic-scenes.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/capstone/synthetic-scenes.mp4" width="598" height="480"></video>
       <p class="caption">Domain randomization in IsaacSim</p>
 
       <h2 id="waste-sorting">Robotic Waste Sorting</h2>
@@ -317,12 +352,53 @@ flowchart TD
         <li>Faster R-CNN on an overhead RGB-D camera, calibrated to both robots, detects and classifies items by recycling category (metal, plastic, glass, paper), with a predefined bin position per category.</li>
         <li>Grasp poses come from a pre-trained grasp detection network. It was trained on light backgrounds and performed poorly on the black conveyor; inverting the RGB input reduced this domain gap and significantly improved grasp quality without retraining.</li>
       </ul>
-      <video autoplay muted loop playsinline controls src="assets/waste-sorting/full-run.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/waste-sorting/full-run.mp4" width="1280" height="720"></video>
       <p class="caption">Two-finger and suction grippers clearing the conveyor (3x speed)</p>
-      <video autoplay muted loop playsinline controls src="assets/waste-sorting/arm-picks.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/waste-sorting/arm-picks.mp4" width="1280" height="720"></video>
       <p class="caption">Two-finger grasps from clutter (2x speed)</p>
-      <video autoplay muted loop playsinline controls src="assets/waste-sorting/suction-picks.mp4"></video>
+      <video autoplay muted loop playsinline controls src="assets/waste-sorting/suction-picks.mp4" width="1280" height="720"></video>
       <p class="caption">Suction grasps on boxes (4x speed)</p>
+
+      <h2 id="depth-completion">Depth Completion with Monocular Priors</h2>
+      <ul>
+        <li>Deep learning course project at WPI (team of four): predicting dense depth from an RGB image, a semantic mask, and sparse LiDAR on the KITTI Depth Completion dataset.</li>
+        <li>Integrated monocular depth priors from DepthAnythingV2 into SemAttNet, a three-branch depth completion network. Sparse LiDAR anchors the metric scale that monocular depth lacks.</li>
+        <li><b>Model 1:</b> feeds the DepthAnythingV2 depth map into SemAttNet's depth-guided branch, fine-tuned from the original checkpoint.</li>
+        <li><b>Model 2:</b> a more compact network that drops the depth-guided branch. Intermediate DepthAnythingV2 features are fused with RGB and semantic encoder features through attention, followed by a single shared decoder and CSPN++ refinement.</li>
+        <li>Model 2 came within 12% of the full-data SemAttNet baseline on both RMSE and MAE while training on a 15% subset of KITTI, resampled every five epochs.</li>
+      </ul>
+      <h3>Model 2 architecture</h3>
+      <pre class="mermaid">
+flowchart TD
+  RGB["RGB image + sparse LiDAR"] --> RE["RGB encoder"]
+  Sem["Semantic mask + sparse LiDAR"] --> SE["Semantic encoder"]
+  Img["RGB image"] --> DA["DepthAnythingV2\n(depth features)"]
+  DA --> FA["Feature adapter (CNN)"]
+  RE --> AFB["Attention-based fusion"]
+  SE --> AFB
+  FA --> AFB
+  AFB --> Dec["Shared decoder"]
+  Dec --> CSPN["CSPN++ refinement"]
+  CSPN --> Out["Dense depth map"]
+      </pre>
+      <h3>Results</h3>
+      <table>
+        <thead><tr><th>Model</th><th>Training data</th><th>RMSE (mm)</th><th>MAE (mm)</th></tr></thead>
+        <tbody>
+          <tr><td>SemAttNet (baseline)</td><td>Full</td><td>738.1</td><td>204.5</td></tr>
+          <tr><td>Model 1</td><td>15%</td><td>953.5</td><td>310.5</td></tr>
+          <tr><td>Model 2</td><td>15%, resampled</td><td>819.9</td><td>228.4</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">KITTI validation error (lower is better)</p>
+      <figure>
+        <img src="assets/depth-completion/inputs.png" width="1190" height="162" alt="RGB image, semantic mask, and sparse LiDAR depth map">
+        <figcaption>Inputs: RGB image, semantic mask, sparse LiDAR depth</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/depth-completion/model2-output.png" width="1185" height="164" alt="Model 2 dense depth prediction next to sparse ground truth">
+        <figcaption>Model 2 dense prediction (left) and sparse ground truth (right); red is far, blue is near</figcaption>
+      </figure>
     </main>
 
     <footer>
