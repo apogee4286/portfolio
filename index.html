@@ -294,11 +294,12 @@
 
       <h3>Pipeline</h3>
       <figure class="diagram">
-        <img src="assets/capstone/pipeline.svg" width="800" height="200" alt="Capstone pipeline: RGB and depth capture feeds skill detection and skill direction in parallel, followed by skill association, skill sequencing, and grasp execution.">
+        <img src="assets/capstone/pipeline.svg?v=2" width="800" height="200" alt="Capstone pipeline: RGB and depth capture feeds skill detection and skill direction in parallel, followed by skill association, skill sequencing, and grasp execution.">
       </figure>
       <ul>
-        <li>Skill detection is a dual-backbone Mask R-CNN. RGB and depth features are fused, then used for segmentation and skill prediction.</li>
-        <li>Skill direction uses fused ResNet-50 features and a lightweight FCN to predict a direction vector per object.</li>
+        <li>Both models use the same backbone architecture: separate ResNet-50 encoders for RGB and depth, with fused features.</li>
+        <li>Skill detection uses Mask R-CNN heads for segmentation and skill prediction.</li>
+        <li>Skill direction uses a lightweight FCN head to predict a direction vector per object.</li>
         <li>Skills run in a fixed order: pick, push to horizontal, flip, slide to edge, push to vertical.</li>
       </ul>
       <figure>
