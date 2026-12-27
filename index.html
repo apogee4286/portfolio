@@ -310,15 +310,9 @@ flowchart TD
       </div>
 
       <h3>Pipeline</h3>
-      <pre class="mermaid">
-flowchart TD
-  Scene["Scene capture: RGB and depth"] --> Skill["Skill detection: one of five skills per object"]
-  Scene --> Dir["Skill direction: (dx, dy) per object"]
-  Skill --> Assoc["Skill association"]
-  Dir --> Assoc
-  Assoc --> Seq["Skill sequencing"]
-  Seq --> Exec["Execute grasp"]
-      </pre>
+      <figure class="diagram">
+        <img src="assets/capstone/pipeline.svg" width="800" height="200" alt="Capstone pipeline: RGB and depth capture feeds skill detection and skill direction in parallel, followed by skill association, skill sequencing, and grasp execution.">
+      </figure>
       <ul>
         <li>Skill detection is a dual-backbone Mask R-CNN. RGB and depth features are fused, then used for segmentation and skill prediction.</li>
         <li>Skill direction uses fused ResNet-50 features and a lightweight FCN to predict a direction vector per object.</li>
